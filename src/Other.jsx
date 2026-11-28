@@ -171,6 +171,12 @@ export function Settings() {
     <>
       <TopBar title="Настройки" />
 
+      <a className="banner" href="#/help">
+        <Icon name="help" />
+        <span>Как пользоваться приложением</span>
+        <Icon name="chev" size={18} />
+      </a>
+
       <section className="panel">
         <h3>Резервная копия</h3>
         <p className="muted">Все растения и фото хранятся только на этом телефоне. Раз в неделю сохраняйте копию — например, отправьте её себе в Telegram («Избранное»). С копией можно перенести коллекцию на новый телефон.</p>
@@ -214,7 +220,7 @@ export function Settings() {
       </section>
 
       <button className="danger-link" onClick={doWipe}><Icon name="trash" size={18} /> Удалить всё</button>
-      <p className="muted small center">Древо цветов · версия 0.1</p>
+      <p className="muted small center">Древо цветов · версия 0.2</p>
     </>
   );
 }

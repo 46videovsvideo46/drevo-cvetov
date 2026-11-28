@@ -3,6 +3,7 @@ import Home from './Home.jsx';
 import PlantPage from './PlantPage.jsx';
 import PlantForm from './PlantForm.jsx';
 import { TreeView, Care, Settings } from './Other.jsx';
+import Help from './Help.jsx';
 import { Icon } from './ui.jsx';
 
 function useRoute() {
@@ -30,6 +31,7 @@ export default function App() {
   else if (parts[0] === 'tree') screen = <TreeView id={parts[1]} />;
   else if (parts[0] === 'care') screen = <Care />;
   else if (parts[0] === 'settings') screen = <Settings />;
+  else if (parts[0] === 'help') screen = <Help />;
   else screen = <Home />;
 
   const tab = parts[0] === 'care' ? 'care' : 'home';

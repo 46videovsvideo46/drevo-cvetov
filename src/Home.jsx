@@ -46,7 +46,10 @@ export default function Home() {
           <div className="eyebrow">{new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
           <h1 className="brand">Древо цветов</h1>
         </div>
-        <a className="iconbtn" href="#/settings" aria-label="Настройки"><Icon name="gear" /></a>
+        <div className="row gap">
+          <a className="iconbtn" href="#/help" aria-label="Как пользоваться"><Icon name="help" /></a>
+          <a className="iconbtn" href="#/settings" aria-label="Настройки"><Icon name="gear" /></a>
+        </div>
       </header>
 
       {plants.length === 0 ? <Empty /> : (
