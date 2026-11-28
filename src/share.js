@@ -152,7 +152,7 @@ export async function publish(onProgress = () => {}, { close = false } = {}) {
   const out = [];
   const file = (path, sha) => out.push({ path, mode: '100644', type: 'blob', sha });
 
-  const mark = `Древо цветов${settings.title.trim() ? ' · ' + settings.title.trim() : ''}`;
+  const mark = `ЗАМИОмания${settings.title.trim() ? ' · ' + settings.title.trim() : ''}`;
   const want = new Set();
   for (const id of photoIds) { want.add(`p/${id}.jpg`); want.add(`t/${id}.jpg`); }
   const todo = [...photoIds].filter((id) => !existing.has(`p/${id}.jpg`) || !existing.has(`t/${id}.jpg`));

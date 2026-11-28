@@ -202,7 +202,7 @@ export async function exportBackup() {
 export async function importBackup(file) {
   let data;
   try { data = JSON.parse(await file.text()); } catch { throw new Error('Файл повреждён или это не копия'); }
-  if (data?.app !== 'drevo-cvetov') throw new Error('Это не файл копии «Древа цветов»');
+  if (data?.app !== 'drevo-cvetov') throw new Error('Это не файл копии «ЗАМИОмания»');
   const photos = [];
   for (const p of data.photos || []) photos.push({ id: p.id, full: await dataURLToBlob(p.full), thumb: await dataURLToBlob(p.thumb) });
   const token = await db.meta.get('ghToken');

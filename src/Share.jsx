@@ -8,8 +8,8 @@ import { getToken, setToken, getShareSettings, saveShareSettings, publish } from
 import { SHARE_LINK, GH_OWNER, GH_REPO } from './config.js';
 
 const TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({
-  name: 'Древо цветов — витрина',
-  description: 'Публикация витрины из приложения Древо цветов',
+  name: 'ЗАМИОмания — витрина',
+  description: 'Публикация витрины из приложения ЗАМИОмания',
   target_name: GH_OWNER,
   expires_in: 'none',
   contents: 'write',
@@ -134,7 +134,7 @@ export default function ShareSettings() {
           <li><b>Видят:</b> все растения (кроме «Погибло»), фото, цены, статусы, характеристики, описание, древо, дневник роста.</li>
           <li><b>Не видят:</b> кому и за сколько продано, график полива, резервные копии.</li>
           <li><b>Не могут:</b> ничего добавить, изменить или удалить. Копирование текста и сохранение фото долгим нажатием отключены.</li>
-          <li>Запретить скриншот на телефоне невозможно, поэтому на каждом фото — водяной знак «Древо цветов{s.title ? ' · ' + s.title : ''}».</li>
+          <li>Запретить скриншот на телефоне невозможно, поэтому на каждом фото — водяной знак «ЗАМИОмания{s.title ? ' · ' + s.title : ''}».</li>
         </ul>
       </section>
 

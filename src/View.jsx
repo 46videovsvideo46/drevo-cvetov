@@ -59,7 +59,7 @@ export default function ViewApp({ parts }) {
   return (
     <div className="vmode" onContextMenu={block} onCopy={block} onCut={block} onDragStart={block}>
       {body}
-      <p className="vfoot"><Icon name="leaf" size={14} /> Только просмотр · Древо цветов</p>
+      <p className="vfoot"><Icon name="leaf" size={14} /> Только просмотр · ЗАМИОмания</p>
     </div>
   );
 }

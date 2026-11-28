@@ -46,7 +46,7 @@ export default function Home() {
       <header className="home-top">
         <div>
           <div className="eyebrow">{new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-          <h1 className="brand">Древо цветов</h1>
+          <h1 className="brand">ЗАМИОмания</h1>
         </div>
         <div className="row gap">
           <a className="iconbtn" href="#/share" aria-label="Витрина для покупателей"><Icon name="share" /></a>

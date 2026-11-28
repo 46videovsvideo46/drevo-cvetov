@@ -166,11 +166,12 @@ export async function makeCard(plant, parent) {
   ctx.fillStyle = C.muted;
   const lineage = parent ? `Детка от «${parent.name}»` : plant.method === 'Первородка' ? 'Первородка' : '';
   if (lineage) ctx.fillText(fit(ctx, lineage, pw - 340), px, H - 52);
-  leaf(ctx, px + pw - 262, H - 62, 15, C.green);
   ctx.font = `700 32px ${SERIF}`;
+  const brandW = ctx.measureText('ЗАМИОмания').width;
+  leaf(ctx, px + pw - brandW - 26, H - 62, 15, C.green);
   ctx.fillStyle = C.green;
   ctx.textAlign = 'right';
-  ctx.fillText('Древо цветов', px + pw, H - 50);
+  ctx.fillText('ЗАМИОмания', px + pw, H - 50);
   ctx.textAlign = 'left';
 
   return await new Promise((resolve) => c.toBlob(resolve, 'image/jpeg', 0.9));

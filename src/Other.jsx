@@ -139,7 +139,7 @@ export function Settings() {
     setBusy('exp');
     try {
       const blob = await exportBackup();
-      await shareOrDownload(blob, `drevo-cvetov-${today()}.json`, 'Копия «Древа цветов»');
+      await shareOrDownload(blob, `zamiomania-${today()}.json`, 'Копия «ЗАМИОмания»');
       try { localStorage.setItem('lastBackup', today()); } catch { /* ignore */ }
       setLast(today());
     } catch (e) { alert('Не получилось: ' + e.message); }
@@ -206,7 +206,7 @@ export function Settings() {
         <h3>Установить на телефон</h3>
         <p><b>iPhone:</b> откройте ссылку в <b>Safari</b> → кнопка «Поделиться» (квадрат со стрелкой) → «На экран «Домой»» → «Добавить».</p>
         <p><b>Android:</b> откройте в <b>Chrome</b> → меню ⋮ → «Добавить на главный экран» или «Установить приложение».</p>
-        <p className="muted small">После этого «Древо» открывается с иконки, на весь экран и работает без интернета.</p>
+        <p className="muted small">После этого «ЗАМИОмания» открывается с иконки, на весь экран и работает без интернета.</p>
       </section>
 
       <section className="panel">
@@ -225,7 +225,7 @@ export function Settings() {
       </section>
 
       <button className="danger-link" onClick={doWipe}><Icon name="trash" size={18} /> Удалить всё</button>
-      <p className="muted small center">Древо цветов · версия 0.3</p>
+      <p className="muted small center">ЗАМИОмания · версия 0.4</p>
     </>
   );
 }
