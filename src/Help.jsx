@@ -65,8 +65,8 @@ export default function Help() {
           Вид / сорт у всех: <code>Zamioculcas Raven</code><br />
           <code>#1 Raven — мать 1 (большая)</code><br />
           <code>#2 Raven — мать 2 (с рынка)</code><br />
-          <code>#3 Raven — мать 1 — детка 1</code><br />
-          <code>#4 Raven — мать 2 — детка 1</code>
+          <code>#3 Raven — мать 1 (большая) — детка 1</code><br />
+          <code>#4 Raven — мать 2 (с рынка) — детка 1</code>
         </div>
         <p>Найти все растения сорта: напишите сорт в поиске на главном экране (например, «Raven»). Найти конкретное — напишите номер, например «#3».</p>
       </section>
