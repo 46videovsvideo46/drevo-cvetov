@@ -176,6 +176,11 @@ export function Settings() {
         <span>Как пользоваться приложением</span>
         <Icon name="chev" size={18} />
       </a>
+      <a className="banner" href="#/share">
+        <Icon name="share" />
+        <span>Витрина — ссылка на коллекцию для других людей</span>
+        <Icon name="chev" size={18} />
+      </a>
 
       <section className="panel">
         <h3>Резервная копия</h3>
@@ -220,7 +225,7 @@ export function Settings() {
       </section>
 
       <button className="danger-link" onClick={doWipe}><Icon name="trash" size={18} /> Удалить всё</button>
-      <p className="muted small center">Древо цветов · версия 0.2</p>
+      <p className="muted small center">Древо цветов · версия 0.3</p>
     </>
   );
 }

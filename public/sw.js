@@ -1,6 +1,8 @@
 // Offline support: pages network-first (fresh version when online), files cache-first.
-const CACHE = 'drevo-v1';
+// Only the app's own folder is cached — the showcase (/drevo-share/) always comes fresh.
+const CACHE = 'drevo-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png'];
+const SCOPE = new URL(self.registration.scope).pathname;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
@@ -12,7 +14,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith(SCOPE)) return;
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)

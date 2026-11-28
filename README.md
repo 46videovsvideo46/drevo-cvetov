@@ -29,5 +29,11 @@ DrevoCvetov/
 **https://46videovsvideo46.github.io/drevo-cvetov/** — открыть на телефоне и «Добавить на главный экран».
 Код: https://github.com/46videovsvideo46/drevo-cvetov. Обновление = `git push` в `main`, GitHub сам собирает и выкладывает (~1 мин).
 
+## Витрина (только просмотр для других)
+Ссылка для людей: https://46videovsvideo46.github.io/drevo-share/
+Публикуется из приложения кнопкой «Витрина → Опубликовать» в отдельное хранилище
+https://github.com/46videovsvideo46/drevo-share (снимок коллекции + фото с водяным знаком).
+Для публикации на телефоне один раз вставляется ключ GitHub (fine-grained, только drevo-share, Contents: Read and write).
+
 ## Статус (28.11.2026)
-Версия 0.1 онлайн.
+Версия 0.3 онлайн: коллекция, древо, дневник, карточка, полив, инструкция, витрина.

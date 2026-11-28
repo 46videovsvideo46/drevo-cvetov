@@ -61,9 +61,9 @@ export function StatusBadge({ status }) {
 export function getCurrency() {
   try { return localStorage.getItem('currency') || '₽'; } catch { return '₽'; }
 }
-export function money(v) {
+export function money(v, cur = getCurrency()) {
   if (v === '' || v == null || isNaN(Number(v))) return '';
-  return Number(v).toLocaleString('ru-RU') + ' ' + getCurrency();
+  return Number(v).toLocaleString('ru-RU') + ' ' + cur;
 }
 export function plural(n, one, few, many) {
   const a = Math.abs(n) % 100;

@@ -4,6 +4,8 @@ import PlantPage from './PlantPage.jsx';
 import PlantForm from './PlantForm.jsx';
 import { TreeView, Care, Settings } from './Other.jsx';
 import Help from './Help.jsx';
+import ShareSettings from './Share.jsx';
+import ViewApp from './View.jsx';
 import { Icon } from './ui.jsx';
 
 function useRoute() {
@@ -24,6 +26,9 @@ export default function App() {
   const params = new URLSearchParams(qs || '');
   const isForm = parts[0] === 'new' || parts[2] === 'edit';
 
+  // view-only showcase for other people: no navigation to the owner's screens
+  if (parts[0] === 'v') return <div className="app no-nav"><ViewApp parts={parts.slice(1)} /></div>;
+
   let screen;
   if (parts[0] === 'p' && parts[2] === 'edit') screen = <PlantForm key={route} id={parts[1]} />;
   else if (parts[0] === 'p') screen = <PlantPage key={parts[1]} id={parts[1]} />;
@@ -32,6 +37,7 @@ export default function App() {
   else if (parts[0] === 'care') screen = <Care />;
   else if (parts[0] === 'settings') screen = <Settings />;
   else if (parts[0] === 'help') screen = <Help />;
+  else if (parts[0] === 'share') screen = <ShareSettings />;
   else screen = <Home />;
 
   const tab = parts[0] === 'care' ? 'care' : 'home';

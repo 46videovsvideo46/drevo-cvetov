@@ -14,7 +14,9 @@ export default function Home() {
   const [q, setQ] = useState('');
   const [view, setView] = useState('roots');
   const [status, setStatus] = useState('all');
+  const share = useLiveQuery(() => db.meta.get('share').then((m) => m?.value || null), []);
   if (!plants || !entries) return <Loading />;
+  const shareStale = share?.publishedAt && plants.some((p) => p.updatedAt > share.publishedAt);
 
   const ids = new Set(plants.map((p) => p.id));
   const alive = plants.filter((p) => !['sold', 'lost'].includes(p.status));
@@ -47,6 +49,7 @@ export default function Home() {
           <h1 className="brand">Древо цветов</h1>
         </div>
         <div className="row gap">
+          <a className="iconbtn" href="#/share" aria-label="Витрина для покупателей"><Icon name="share" /></a>
           <a className="iconbtn" href="#/help" aria-label="Как пользоваться"><Icon name="help" /></a>
           <a className="iconbtn" href="#/settings" aria-label="Настройки"><Icon name="gear" /></a>
         </div>
@@ -64,6 +67,13 @@ export default function Home() {
             <a className="banner" href="#/care">
               <Icon name="drop" />
               <span>Пора полить: <b>{due}</b> {plural(due, 'растение', 'растения', 'растений')}</span>
+              <Icon name="chev" size={18} />
+            </a>
+          )}
+          {shareStale && (
+            <a className="banner" href="#/share">
+              <Icon name="share" />
+              <span>Есть изменения — <b>обновите витрину</b>, чтобы их увидели люди</span>
               <Icon name="chev" size={18} />
             </a>
           )}

@@ -189,9 +189,10 @@ export function careList(plants, entries) {
 
 // ---- backup: one JSON file with everything, photos included ----
 export async function exportBackup() {
-  const [plants, entries, photos, meta] = await Promise.all([
+  const [plants, entries, photos, allMeta] = await Promise.all([
     db.plants.toArray(), db.entries.toArray(), db.photos.toArray(), db.meta.toArray(),
   ]);
+  const meta = allMeta.filter((m) => m.key !== 'ghToken'); // the GitHub key never goes into a backup file
   const ph = [];
   for (const p of photos) ph.push({ id: p.id, full: await blobToDataURL(p.full), thumb: await blobToDataURL(p.thumb) });
   const data = { app: 'drevo-cvetov', version: 1, exportedAt: new Date().toISOString(), plants, entries, meta, photos: ph };
@@ -204,12 +205,14 @@ export async function importBackup(file) {
   if (data?.app !== 'drevo-cvetov') throw new Error('Это не файл копии «Древа цветов»');
   const photos = [];
   for (const p of data.photos || []) photos.push({ id: p.id, full: await dataURLToBlob(p.full), thumb: await dataURLToBlob(p.thumb) });
+  const token = await db.meta.get('ghToken');
   await db.transaction('rw', db.plants, db.entries, db.photos, db.meta, async () => {
     await Promise.all([db.plants.clear(), db.entries.clear(), db.photos.clear(), db.meta.clear()]);
     await db.plants.bulkPut(data.plants || []);
     await db.entries.bulkPut(data.entries || []);
     await db.photos.bulkPut(photos);
-    await db.meta.bulkPut(data.meta || []);
+    await db.meta.bulkPut((data.meta || []).filter((m) => m.key !== 'ghToken'));
+    if (token) await db.meta.put(token);
   });
 }
 
